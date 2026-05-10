@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Task Tracker</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            ink: '#0f0e17',
+            paper: '#fffcf2',
+            accent: '#ff6b35',
+            soft: '#f5f0e8',
+            muted: '#a09080',
+            highlight: '#ffde59',
+            danger: '#e63946',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-paper font-body text-ink min-h-screen">
+
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-50 bg-ink border-b-2 border-accent">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-accent rounded-sm flex items-center justify-center">
+          <span class="text-white font-bold">T</span>
+        </div>
+
+        <span class="font-display font-bold text-xl text-paper">
+          Task<span class="text-accent">Flow</span>
+        </span>
+      </div>
+
+      <span id="nav-task-count" class="text-muted text-sm">
+        0 tasks
+      </span>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="bg-ink py-16">
+    <div class="max-w-6xl mx-auto px-4">
+
+      <h1 class="font-display text-5xl font-extrabold text-paper leading-tight">
+        Stop forgetting.<br/>
+        <span class="text-accent">Start delivering.</span>
+      </h1>
+
+      <!-- STATS -->
+      <div class="flex gap-8 mt-10">
+
+        <div>
+          <div id="hero-total" class="text-paper text-3xl font-bold">0</div>
+          <p class="text-muted text-sm">Total Tasks</p>
+        </div>
+
+        <div>
+          <div id="hero-overdue" class="text-danger text-3xl font-bold">0</div>
+          <p class="text-muted text-sm">Overdue</p>
+        </div>
+
+        <div>
+          <div id="hero-upcoming" class="text-highlight text-3xl font-bold">0</div>
+          <p class="text-muted text-sm">Upcoming</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="max-w-6xl mx-auto px-4 py-10">
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
+
+      <!-- FORM -->
+      <aside class="lg:col-span-2">
+
+        <div class="bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-lg">
+
+          <div class="bg-ink px-6 py-4">
+            <h2 class="text-paper font-display font-bold text-lg">
+              Add New Task
+            </h2>
+          </div>
+
+          <div class="p-6">
+
+            <form id="task-form">
+
+              <!-- TASK NAME -->
+              <div class="mb-5">
+
+                <label for="task-name" class="block mb-2 font-semibold">
+                  Task Name
+                </label>
+
+                <input
+                  type="text"
+                  id="task-name"
+                  name="task-name"
+                  placeholder="Enter task..."
+                  title="Task Name"
+                  class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-accent"
+                />
+
+                <p id="name-error" class="text-danger text-sm mt-1 hidden">
+                  Task name is required
+                </p>
+
+              </div>
+
+              <!-- TASK DATE -->
+              <div class="mb-6">
+
+                <label for="task-date" class="block mb-2 font-semibold">
+                  Due Date
+                </label>
+
+                <input
+                  type="date"
+                  id="task-date"
+                  name="task-date"
+                  title="Due Date"
+                  class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-accent"
+                />
+
+                <p id="date-error" class="text-danger text-sm mt-1 hidden">
+                  Due date is required
+                </p>
+
+              </div>
+
+              <!-- BUTTON -->
+              <button
+                type="submit"
+                class="w-full bg-accent text-white py-3 rounded-xl font-bold hover:opacity-90 transition"
+              >
+                Add Task
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+      <!-- TASK AREA -->
+      <section class="lg:col-span-3">
+
+        <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+
+          <div>
+            <h2 class="text-2xl font-display font-extrabold">
+              My Tasks
+            </h2>
+
+            <p id="task-subtitle" class="text-muted">
+              No tasks yet
+            </p>
+          </div>
+
+          <!-- FILTERS -->
+          <div class="flex gap-2 flex-wrap">
+
+            <button
+              class="filter-btn bg-ink text-paper px-4 py-2 rounded-full text-sm"
+              data-filter="all"
+            >
+              All
+            </button>
+
+            <button
+              class="filter-btn border px-4 py-2 rounded-full text-sm"
+              data-filter="overdue"
+            >
+              Overdue
+            </button>
+
+            <button
+              class="filter-btn border px-4 py-2 rounded-full text-sm"
+              data-filter="upcoming"
+            >
+              Upcoming
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- TASK LIST -->
+        <div id="task-list" class="space-y-4"></div>
+
+        <!-- EMPTY STATE -->
+        <div id="empty-state" class="text-center py-20">
+
+          <h3 class="text-2xl font-bold text-gray-300">
+            Nothing here yet
+          </h3>
+
+          <p class="text-muted mt-2">
+            Add your first task
+          </p>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- TOAST -->
+  <div
+    id="toast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-ink text-white px-6 py-3 rounded-full shadow-xl"
+  >
+    <span id="toast-text">Task Added</span>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+
+    const form = document.getElementById("task-form");
+    const taskName = document.getElementById("task-name");
+    const taskDate = document.getElementById("task-date");
+
+    const taskList = document.getElementById("task-list");
+    const emptyState = document.getElementById("empty-state");
+
+    const nameError = document.getElementById("name-error");
+    const dateError = document.getElementById("date-error");
+
+    const navTaskCount = document.getElementById("nav-task-count");
+
+    const heroTotal = document.getElementById("hero-total");
+    const heroOverdue = document.getElementById("hero-overdue");
+    const heroUpcoming = document.getElementById("hero-upcoming");
+
+    const taskSubtitle = document.getElementById("task-subtitle");
+
+    const toast = document.getElementById("toast");
+    const toastText = document.getElementById("toast-text");
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    let tasks = [];
+    let currentFilter = "all";
+
+    // FORM SUBMIT
+    form.addEventListener("submit", function(e) {
+
+      e.preventDefault();
+
+      nameError.classList.add("hidden");
+      dateError.classList.add("hidden");
+
+      let valid = true;
+
+      if(taskName.value.trim() === "") {
+        nameError.classList.remove("hidden");
+        valid = false;
+      }
+
+      if(taskDate.value === "") {
+        dateError.classList.remove("hidden");
+        valid = false;
+      }
+
+      if(!valid) return;
+
+      const task = {
+        id: Date.now(),
+        name: taskName.value.trim(),
+        date: taskDate.value
+      };
+
+      tasks.push(task);
+
+      renderTasks();
+
+      form.reset();
+
+      showToast("Task added successfully!");
+
+    });
+
+    // RENDER TASKS
+    function renderTasks() {
+
+      taskList.innerHTML = "";
+
+      const today = new Date().toISOString().split("T")[0];
+
+      let overdueCount = 0;
+      let upcomingCount = 0;
+
+      const filteredTasks = tasks.filter(task => {
+
+        const isOverdue = task.date < today;
+
+        if(currentFilter === "overdue") {
+          return isOverdue;
+        }
+
+        if(currentFilter === "upcoming") {
+          return !isOverdue;
+        }
+
+        return true;
+
+      });
+
+      if(filteredTasks.length === 0) {
+        emptyState.classList.remove("hidden");
+      } else {
+        emptyState.classList.add("hidden");
+      }
+
+      tasks.forEach(task => {
+
+        const isOverdue = task.date < today;
+
+        if(isOverdue) {
+          overdueCount++;
+        } else {
+          upcomingCount++;
+        }
+
+      });
+
+      filteredTasks.forEach(task => {
+
+        const isOverdue = task.date < today;
+
+        const card = document.createElement("div");
+
+        card.className =
+          "bg-white border-2 border-ink rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4";
+
+        card.innerHTML = `
+          <div>
+            <h3 class="font-bold text-lg">${task.name}</h3>
+
+            <p class="text-muted text-sm mt-1">
+              Due: ${task.date}
+            </p>
+
+            <span class="inline-block mt-3 px-3 py-1 rounded-full text-xs font-bold ${
+              isOverdue
+                ? 'bg-red-100 text-red-600'
+                : 'bg-green-100 text-green-600'
+            }">
+              ${isOverdue ? 'Overdue' : 'Upcoming'}
+            </span>
+          </div>
+
+          <button
+            class="delete-btn bg-danger text-white px-4 py-2 rounded-xl hover:opacity-90"
+            data-id="${task.id}"
+          >
+            Delete
+          </button>
+        `;
+
+        taskList.appendChild(card);
+
+      });
+
+      addDeleteEvents();
+
+      updateStats(overdueCount, upcomingCount);
+
+    }
+
+    // DELETE TASK
+    function addDeleteEvents() {
+
+      const deleteButtons = document.querySelectorAll(".delete-btn");
+
+      deleteButtons.forEach(btn => {
+
+        btn.addEventListener("click", () => {
+
+          const id = Number(btn.dataset.id);
+
+          tasks = tasks.filter(task => task.id !== id);
+
+          renderTasks();
+
+          showToast("Task deleted");
+
+        });
+
+      });
+
+    }
+
+    // UPDATE STATS
+    function updateStats(overdue, upcoming) {
+
+      navTaskCount.textContent = `${tasks.length} tasks`;
+
+      heroTotal.textContent = tasks.length;
+
+      heroOverdue.textContent = overdue;
+
+      heroUpcoming.textContent = upcoming;
+
+      if(tasks.length === 0) {
+        taskSubtitle.textContent = "No tasks yet";
+      } else {
+        taskSubtitle.textContent = `${tasks.length} task(s) available`;
+      }
+
+    }
+
+    // TOAST
+    function showToast(message) {
+
+      toastText.textContent = message;
+
+      toast.classList.remove("hidden");
+
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2500);
+
+    }
+
+    // FILTERS
+    filterButtons.forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        filterButtons.forEach(btn => {
+          btn.classList.remove("bg-ink", "text-paper");
+          btn.classList.add("border");
+        });
+
+        button.classList.add("bg-ink", "text-paper");
+
+        currentFilter = button.dataset.filter;
+
+        renderTasks();
+
+      });
+
+    });
+
+    // INITIAL RENDER
+    renderTasks();
+
+  </script>
+
+</body>
+</html>
