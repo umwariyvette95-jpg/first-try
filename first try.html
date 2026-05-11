@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Student Task Tracker</title>
+  <title>Student Dashboard</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -40,17 +40,27 @@
   <nav class="sticky top-0 z-50 bg-ink border-b-2 border-accent">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
 
+      <!-- LOGO -->
       <div class="flex items-center gap-3">
-        <div class="w-8 h-8 bg-accent rounded-sm flex items-center justify-center">
-          <span class="text-white font-bold">T</span>
+
+        <div class="w-10 h-10 bg-accent rounded-xl flex items-center justify-center shadow-lg">
+          <span class="text-white font-bold">S</span>
         </div>
 
-        <span class="font-display font-bold text-xl text-paper">
-          Task<span class="text-accent">Flow</span>
-        </span>
+        <div>
+          <span class="font-display font-bold text-xl text-paper">
+            Student<span class="text-accent">Hub</span>
+          </span>
+
+          <p class="text-muted text-xs">
+            Productivity Dashboard
+          </p>
+        </div>
+
       </div>
 
-      <span id="nav-task-count" class="text-muted text-sm">
+      <!-- TASK COUNT -->
+      <span id="nav-task-count" class="text-paper bg-accent px-4 py-2 rounded-full text-sm font-bold">
         0 tasks
       </span>
 
@@ -58,34 +68,103 @@
   </nav>
 
   <!-- HERO -->
-  <section class="bg-ink py-16">
+  <section class="bg-ink py-16 overflow-hidden">
+
     <div class="max-w-6xl mx-auto px-4">
 
-      <h1 class="font-display text-5xl font-extrabold text-paper leading-tight">
-        Stop forgetting.<br/>
-        <span class="text-accent">Start delivering.</span>
-      </h1>
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
 
-      <!-- STATS -->
-      <div class="flex gap-8 mt-10">
-
+        <!-- LEFT -->
         <div>
-          <div id="hero-total" class="text-paper text-3xl font-bold">0</div>
-          <p class="text-muted text-sm">Total Tasks</p>
+
+          <span class="bg-accent/20 text-accent px-4 py-2 rounded-full text-sm font-bold">
+            Student Productivity Dashboard
+          </span>
+
+          <h1 class="font-display text-5xl md:text-6xl font-extrabold text-paper leading-tight mt-6">
+            Organize Your<br/>
+            <span class="text-accent">Student Life.</span>
+          </h1>
+
+          <p class="text-muted text-lg mt-6 max-w-lg">
+            Manage assignments, activities, deadlines and stay productive every day.
+          </p>
+
+          <button class="mt-8 bg-accent text-white px-7 py-4 rounded-2xl font-bold hover:scale-105 transition">
+            Start Managing
+          </button>
+
         </div>
 
-        <div>
-          <div id="hero-overdue" class="text-danger text-3xl font-bold">0</div>
-          <p class="text-muted text-sm">Overdue</p>
-        </div>
+        <!-- RIGHT -->
+        <div class="grid grid-cols-2 gap-5">
 
-        <div>
-          <div id="hero-upcoming" class="text-highlight text-3xl font-bold">0</div>
-          <p class="text-muted text-sm">Upcoming</p>
+          <!-- CARD -->
+          <div class="bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-lg">
+
+            <div class="text-5xl mb-4">📚</div>
+
+            <div id="hero-total" class="text-paper text-4xl font-bold">
+              0
+            </div>
+
+            <p class="text-muted mt-2">
+              Total Tasks
+            </p>
+
+          </div>
+
+          <!-- CARD -->
+          <div class="bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-lg">
+
+            <div class="text-5xl mb-4">⏰</div>
+
+            <div id="hero-overdue" class="text-danger text-4xl font-bold">
+              0
+            </div>
+
+            <p class="text-muted mt-2">
+              Overdue
+            </p>
+
+          </div>
+
+          <!-- CARD -->
+          <div class="bg-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-lg">
+
+            <div class="text-5xl mb-4">✅</div>
+
+            <div id="hero-upcoming" class="text-highlight text-4xl font-bold">
+              0
+            </div>
+
+            <p class="text-muted mt-2">
+              Upcoming
+            </p>
+
+          </div>
+
+          <!-- CARD -->
+          <div class="bg-accent rounded-3xl p-6">
+
+            <div class="text-5xl mb-4">🎯</div>
+
+            <div class="text-paper text-4xl font-bold">
+              100%
+            </div>
+
+            <p class="text-paper/80 mt-2">
+              Stay Focused
+            </p>
+
+          </div>
+
         </div>
 
       </div>
+
     </div>
+
   </section>
 
   <!-- MAIN -->
@@ -96,11 +175,11 @@
       <!-- FORM -->
       <aside class="lg:col-span-2">
 
-        <div class="bg-white border-2 border-ink rounded-2xl overflow-hidden shadow-lg">
+        <div class="bg-white border-2 border-ink rounded-3xl overflow-hidden shadow-xl">
 
-          <div class="bg-ink px-6 py-4">
-            <h2 class="text-paper font-display font-bold text-lg">
-              Add New Task
+          <div class="bg-ink px-6 py-5">
+            <h2 class="text-paper font-display font-bold text-xl">
+              Add New Activity
             </h2>
           </div>
 
@@ -112,20 +191,20 @@
               <div class="mb-5">
 
                 <label for="task-name" class="block mb-2 font-semibold">
-                  Task Name
+                  Activity Name
                 </label>
 
                 <input
                   type="text"
                   id="task-name"
                   name="task-name"
-                  placeholder="Enter task..."
+                  placeholder="Enter activity..."
                   title="Task Name"
-                  class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-accent"
+                  class="w-full border-2 border-gray-200 rounded-2xl px-4 py-4 focus:outline-none focus:border-accent"
                 />
 
                 <p id="name-error" class="text-danger text-sm mt-1 hidden">
-                  Task name is required
+                  Activity name is required
                 </p>
 
               </div>
@@ -142,7 +221,7 @@
                   id="task-date"
                   name="task-date"
                   title="Due Date"
-                  class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-accent"
+                  class="w-full border-2 border-gray-200 rounded-2xl px-4 py-4 focus:outline-none focus:border-accent"
                 />
 
                 <p id="date-error" class="text-danger text-sm mt-1 hidden">
@@ -154,9 +233,9 @@
               <!-- BUTTON -->
               <button
                 type="submit"
-                class="w-full bg-accent text-white py-3 rounded-xl font-bold hover:opacity-90 transition"
+                class="w-full bg-accent text-white py-4 rounded-2xl font-bold hover:opacity-90 transition"
               >
-                Add Task
+                Add Activity
               </button>
 
             </form>
@@ -170,15 +249,121 @@
       <!-- TASK AREA -->
       <section class="lg:col-span-3">
 
+        <!-- ACTIVITY CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+
+          <!-- CARD -->
+          <div class="bg-white border-2 border-ink rounded-3xl p-6 shadow-lg">
+
+            <div class="flex items-center justify-between">
+
+              <div>
+
+                <p class="text-muted text-sm">
+                  Study Hours
+                </p>
+
+                <h2 class="font-display text-4xl font-bold mt-2">
+                  6h
+                </h2>
+
+              </div>
+
+              <div class="w-14 h-14 bg-accent rounded-2xl flex items-center justify-center text-white text-2xl">
+                📖
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- CARD -->
+          <div class="bg-white border-2 border-ink rounded-3xl p-6 shadow-lg">
+
+            <div class="flex items-center justify-between">
+
+              <div>
+
+                <p class="text-muted text-sm">
+                  Assignments
+                </p>
+
+                <h2 class="font-display text-4xl font-bold mt-2">
+                  12
+                </h2>
+
+              </div>
+
+              <div class="w-14 h-14 bg-highlight rounded-2xl flex items-center justify-center text-black text-2xl">
+                📝
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- CARD -->
+          <div class="bg-white border-2 border-ink rounded-3xl p-6 shadow-lg">
+
+            <div class="flex items-center justify-between">
+
+              <div>
+
+                <p class="text-muted text-sm">
+                  Completed
+                </p>
+
+                <h2 class="font-display text-4xl font-bold mt-2">
+                  24
+                </h2>
+
+              </div>
+
+              <div class="w-14 h-14 bg-green-500 rounded-2xl flex items-center justify-center text-white text-2xl">
+                ✅
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- CARD -->
+          <div class="bg-white border-2 border-ink rounded-3xl p-6 shadow-lg">
+
+            <div class="flex items-center justify-between">
+
+              <div>
+
+                <p class="text-muted text-sm">
+                  Goals
+                </p>
+
+                <h2 class="font-display text-4xl font-bold mt-2">
+                  8
+                </h2>
+
+              </div>
+
+              <div class="w-14 h-14 bg-blue-500 rounded-2xl flex items-center justify-center text-white text-2xl">
+                🚀
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- TASKS HEADER -->
         <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
 
           <div>
-            <h2 class="text-2xl font-display font-extrabold">
-              My Tasks
+            <h2 class="text-3xl font-display font-extrabold">
+              My Activities
             </h2>
 
             <p id="task-subtitle" class="text-muted">
-              No tasks yet
+              No activities yet
             </p>
           </div>
 
@@ -216,13 +401,82 @@
         <!-- EMPTY STATE -->
         <div id="empty-state" class="text-center py-20">
 
+          <div class="text-7xl mb-5">
+            📂
+          </div>
+
           <h3 class="text-2xl font-bold text-gray-300">
             Nothing here yet
           </h3>
 
           <p class="text-muted mt-2">
-            Add your first task
+            Add your first activity
           </p>
+
+        </div>
+
+        <!-- TODAY PLAN -->
+        <div class="mt-10 bg-white border-2 border-ink rounded-3xl p-8 shadow-lg">
+
+          <div class="flex items-center justify-between mb-8">
+
+            <div>
+
+              <h2 class="font-display text-3xl font-bold">
+                Today's Plan
+              </h2>
+
+              <p class="text-muted mt-1">
+                Student activities for today
+              </p>
+
+            </div>
+
+            <div class="text-5xl">
+              📅
+            </div>
+
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-5">
+
+            <div class="bg-soft rounded-2xl p-5">
+
+              <h3 class="font-bold text-lg">
+                JavaScript Revision
+              </h3>
+
+              <p class="text-muted mt-2">
+                Practice DOM manipulation and events.
+              </p>
+
+            </div>
+
+            <div class="bg-soft rounded-2xl p-5">
+
+              <h3 class="font-bold text-lg">
+                UI Design
+              </h3>
+
+              <p class="text-muted mt-2">
+                Complete Tailwind dashboard styling.
+              </p>
+
+            </div>
+
+            <div class="bg-soft rounded-2xl p-5">
+
+              <h3 class="font-bold text-lg">
+                Marketing Notes
+              </h3>
+
+              <p class="text-muted mt-2">
+                Revise chapter 4 and summaries.
+              </p>
+
+            </div>
+
+          </div>
 
         </div>
 
@@ -358,7 +612,7 @@
         const card = document.createElement("div");
 
         card.className =
-          "bg-white border-2 border-ink rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4";
+          "bg-white border-2 border-ink rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-lg";
 
         card.innerHTML = `
           <div>
